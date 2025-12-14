@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> {%block title%} {%endblock%} </title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans leading-normal tracking-normal">
+    
+    <nav class="bg-green-600 p-4 shadow-lg">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href=" {% url 'home' %} " class="text-white text-2xl font-bold hover:text-gray-200">
+                MyBlog
+            </a>
+            <div>
+                <a href= " {% url 'blog_create' %} " class="py-2 px-4 bg-indigo-600 text-white rounded-md">
+                    + New Post
+                </a>
+            </div>
+        </div>
+    </nav>
+    
+
+    {% block content %}
+    {% endblock %}
+
+
+
+    <footer class="bg-gray-50 border-t border-gray-200">
+    <div class="mx-auto w-full max-w-screen-xl px-4 py-12 sm:px-6 lg:px-8">
+        <div class="xl:grid xl:grid-cols-3 xl:gap-8">
+            <div class="space-y-8 xl:col-span-1">
+                <span class="text-2xl font-bold text-indigo-600">BrandLogo</span>
+                <p class="text-sm leading-6 text-gray-600">
+                    Subscribe to our newsletter for the latest updates and exclusive offers.
+                </p>
+                <form class="flex max-w-md gap-x-4">
+                    <label for="email-address" class="sr-only">Email address</label>
+                    <input id="email-address" name="email" type="email" autocomplete="email" required class="min-w-0 flex-auto rounded-md border-0 bg-white px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6" placeholder="Enter your email">
+                    <button type="submit" class="flex-none rounded-md bg-indigo-600 px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">Subscribe</button>
+                </form>
+            </div>
+            
+            <div class="mt-16 grid grid-cols-2 gap-8 xl:col-span-2 xl:mt-0">
+                <div class="md:grid md:grid-cols-2 md:gap-8">
+                    <div>
+                        <h3 class="text-sm font-semibold leading-6 text-gray-900">Solutions</h3>
+                        <ul role="list" class="mt-6 space-y-4">
+                            <li><a href="#" class="text-sm leading-6 text-gray-600 hover:text-gray-900">Marketing</a></li>
+                            <li><a href="#" class="text-sm leading-6 text-gray-600 hover:text-gray-900">Analytics</a></li>
+                        </ul>
+                    </div>
+                    <div class="mt-10 md:mt-0">
+                        <h3 class="text-sm font-semibold leading-6 text-gray-900">Support</h3>
+                        <ul role="list" class="mt-6 space-y-4">
+                            <li><a href="#" class="text-sm leading-6 text-gray-600 hover:text-gray-900">Pricing</a></li>
+                            <li><a href="#" class="text-sm leading-6 text-gray-600 hover:text-gray-900">Guides</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>
